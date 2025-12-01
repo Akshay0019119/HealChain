@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Record</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a1a, #282828);
+            color: #e0e0e0;
+        }
+
+        form {
+            background-color: rgba(40, 40, 40, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            width: 80%;
+            max-width: 500px;
+            margin: 30px auto;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #555;
+            border-radius: 8px;
+            background-color: #333;
+            color: #e0e0e0;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            background: linear-gradient(to right, #4dabf5, #3598db);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: linear-gradient(to right, #3598db, #2389ce);
+        }
+
+        .record-data {
+            background-color: rgba(40, 40, 40, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            width: 80%;
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .record-data h2 {
+            margin-top: 0;
+            color: #ffffff;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>View Record</h1>
+    <form id="viewRecordForm">
+        <label for="patientAddress">Patient Address:</label>
+        <input type="text" id="patientAddress" name="patientAddress" placeholder="Enter patient's Ethereum address...">
+
+        <label for="recordIndex">Record Index:</label>
+        <input type="number" id="recordIndex" name="recordIndex" placeholder="Enter record index...">
+
+        <label for="providerAddress">Provider Address:</label>
+        <input type="text" id="providerAddress" name="providerAddress" placeholder="Enter provider's Ethereum address...">
+
+        <input type="submit" value="View Record">
+    </form>
+
+    <div id="recordDisplay" class="record-data" style="display: none;">
+        <h2>Record Data:</h2>
+        <p id="recordDataContent"></p>
+        <p id="recordTimestamp"></p>
+    </div>
+
+    <script>
+        document.getElementById('viewRecordForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const patientAddress = document.getElementById('patientAddress').value;
+            const recordIndex = document.getElementById('recordIndex').value;
+            const providerAddress = document.getElementById('providerAddress').value;
+
+            fetch('/get_record_submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ patientAddress: patientAddress, recordIndex: recordIndex, providerAddress: providerAddress }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.record) {
+                    document.getElementById('recordDataContent').textContent = 'Record: ' + data.record;
+                    document.getElementById('recordTimestamp').textContent = 'Timestamp: ' + new Date(data.timestamp * 1000).toLocaleString();
+                    document.getElementById('recordDisplay').style.display = 'block';
+                } else {
+                    alert('Error: ' + data.error);
+                    document.getElementById('recordDisplay').style.display = 'none';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred: ' + error.message);
+                document.getElementById('recordDisplay').style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Mine Block</title>
+</head>
+<body>
+    <h1>Test Ganache Mine Block</h1>
+    <button onclick="mineBlock()">Mine New Block</button>
+    <div id="result"></div>
+
+    <script>
+        async function mineBlock() {
+            const response = await fetch('/mine_block_test');
+            const data = await response.json();
+            const resultDiv = document.getElementById('result');
+            if (data.success) {
+                resultDiv.innerHTML = `Successfully mined block: Number - ${data.block_number}, Hash - ${data.block_hash}`;
+            } else {
+                resultDiv.innerHTML = `Error: ${data.error}`;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Revoke Provider</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a1a, #282828);
+            color: #e0e0e0;
+        }
+
+        form {
+            background-color: rgba(40, 40, 40, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            width: 80%;
+            max-width: 500px;
+            margin: 30px auto;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #555;
+            border-radius: 8px;
+            background-color: #333;
+            color: #e0e0e0;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            background: linear-gradient(to right, #dc3545, #c82333); /* Red color for revoke */
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: linear-gradient(to right, #c82333, #bd2130);
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Revoke Provider</h1>
+    <form id="revokeForm">
+        <label for="providerAddress">Provider Address:</label>
+        <input type="text" id="providerAddress" name="providerAddress" placeholder="Enter provider's Ethereum address...">
+        <label for="privateKey">Your Private Key:</label>
+        <input type="password" id="privateKey" name="privateKey" placeholder="Enter your private key...">
+        <input type="submit" value="Revoke">
+    </form>
+
+    <script>
+        document.getElementById('revokeForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const providerAddress = document.getElementById('providerAddress').value;
+            const privateKey = document.getElementById('privateKey').value;
+
+            fetch('/revoke_provider_submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ providerAddress: providerAddress, privateKey: privateKey }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.tx_hash) {
+                    alert('Provider revoked successfully. Transaction Hash: ' + data.tx_hash);
+                } else if (data.error) {
+                    alert('Error: ' + data.error);
+                } else {
+                    alert('An unexpected error occurred.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred: ' + error.message);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Transaction</title>
+</head>
+<body>
+    <h1>Test Transaction</h1>
+    <form id="testForm">
+        <label for="privateKey">Private Key:</label>
+        <input type="text" id="privateKey" name="privateKey">
+        <button type="submit">Send Test Transaction</button>
+    </form>
+
+    <script>
+        document.getElementById('testForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const privateKey = document.getElementById('privateKey').value;
+            fetch('/test_transaction', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ privateKey: privateKey }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.tx_hash) {
+                    alert('Transaction Hash: ' + data.tx_hash);
+                } else if (data.error) {
+                    alert('Error: ' + data.error);
+                }
+            })
+            .catch(error => {
+                alert('Error: ' + error.message);
+            });
+        });
+    </script>
+</body>
+</html>

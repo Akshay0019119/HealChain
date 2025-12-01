@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealChain</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav {
+            background-color: #0056b3;
+            text-align: center;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 10px 0;
+            margin: 0;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            background-color: #004085;
+        }
+
+        main {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        #content {
+            flex: 3;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        #sidebar {
+            flex: 1;
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        #sidebar h3 {
+            margin-top: 0;
+        }
+
+        #sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        #sidebar ul li {
+            margin-bottom: 8px;
+        }
+
+        #sidebar ul li a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Diabetes Prediction Section */
+        #predict-diabetes {
+            background-color: #ffffff;
+            border: 2px solid #007bff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        #predict-diabetes h2 {
+            color: #0056b3;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        #predict-diabetes p {
+            text-align: center;
+            color: #333;
+        }
+
+        #predictForm {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        #predictForm input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        #predictForm button {
+            grid-column: span 2;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #predictForm button:hover {
+            background-color: #0056b3;
+        }
+
+        #predictionResult {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>HealChain</h1>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/add_record">Add Record</a></li>
+                <li><a href="/view_record">View Records</a></li>
+                <li><a href="/authorize">Authorize Provider</a></li>
+                <li><a href="/revoke">Revoke Provider</a></li>
+                <li><a href="/test_transaction_page">Test Transaction</a></li>
+            </ul>
+            <a href="/mine_block_page" style="color: #fff; text-decoration: underline;">Mine Block Test</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="content">
+            <h2>Welcome to the HealChain</h2>
+            <p>This is a decentralized system for managing electronic health records.</p>
+
+            <!-- 🔹 Diabetes Prediction Section -->
+            <section id="predict-diabetes">
+                <h2>🩺 Diabetes Prediction</h2>
+                <p>Enter your health details below to check your diabetes risk instantly.</p>
+
+                <form id="predictForm">
+                    <input type="number" id="Pregnancies" placeholder="Pregnancies" required>
+                    <input type="number" id="Glucose" placeholder="Glucose Level" required>
+                    <input type="number" id="BloodPressure" placeholder="Blood Pressure" required>
+                    <input type="number" id="SkinThickness" placeholder="Skin Thickness" required>
+                    <input type="number" id="Insulin" placeholder="Insulin" required>
+                    <input type="number" step="0.1" id="BMI" placeholder="BMI" required>
+                    <input type="number" step="0.01" id="DiabetesPedigreeFunction" placeholder="Diabetes Pedigree Function" required>
+                    <input type="number" id="Age" placeholder="Age" required>
+                    <button type="submit">Predict</button>
+                </form>
+
+                <p id="predictionResult"></p>
+            </section>
+        </section>
+
+        <aside id="sidebar">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Patient Portal</a></li>
+                <li><a href="#">Provider Portal</a></li>
+                <li><a href="#">About Us</a></li>
+            </ul>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 HealChain</p>
+    </footer>
+
+    <!-- ✅ New Interactive Script Added -->
+    <script>
+    document.getElementById('predictForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const data = {
+        Pregnancies: +document.getElementById('Pregnancies').value,
+        Glucose: +document.getElementById('Glucose').value,
+        BloodPressure: +document.getElementById('BloodPressure').value,
+        SkinThickness: +document.getElementById('SkinThickness').value,
+        Insulin: +document.getElementById('Insulin').value,
+        BMI: +parseFloat(document.getElementById('BMI').value),
+        DiabetesPedigreeFunction: +parseFloat(document.getElementById('DiabetesPedigreeFunction').value),
+        Age: +document.getElementById('Age').value
+      };
+
+      const res = await fetch('/predict_diabetes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      const out = await res.json();
+      const resultDiv = document.getElementById('predictionResult');
+
+      if (out.result) {
+        let color = out.result === "Diabetic" ? "#ff4d4d" : "#28a745";
+        resultDiv.innerHTML = `
+          <div style="
+            background-color:${color};
+            color:white;
+            padding:15px;
+            border-radius:8px;
+            font-size:18px;
+            animation: fadeIn 0.8s ease-in-out;">
+            Prediction: <strong>${out.result}</strong><br>
+            Confidence: <strong>${out.confidence}%</strong>
+          </div>`;
+      } else {
+        resultDiv.textContent = "Error: " + out.error;
+      }
+    });
+    </script>
+
+    <!-- 🧩 Your Original Script (untouched) -->
+    <script>
+        document.getElementById('predictForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                Pregnancies: +document.getElementById('Pregnancies').value,
+                Glucose: +document.getElementById('Glucose').value,
+                BloodPressure: +document.getElementById('BloodPressure').value,
+                SkinThickness: +document.getElementById('SkinThickness').value,
+                Insulin: +document.getElementById('Insulin').value,
+                BMI: +parseFloat(document.getElementById('BMI').value),
+                DiabetesPedigreeFunction: +parseFloat(document.getElementById('DiabetesPedigreeFunction').value),
+                Age: +document.getElementById('Age').value
+            };
+            const res = await fetch('/predict_diabetes', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            const out = await res.json();
+            document.getElementById('predictionResult').textContent =
+                out.result ? "Prediction: " + out.result : "Error: " + out.error;
+        });
+    </script>
+</body>
+</html>
